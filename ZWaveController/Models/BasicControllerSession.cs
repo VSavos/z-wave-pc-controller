@@ -37,9 +37,6 @@ using ZWaveController.Configuration;
 using ZWaveController.Enums;
 using ZWaveController.Interfaces;
 using ZWaveController.Services;
-#if !NETCOREAPP
-//using ZWaveController.Properties;
-#endif
 
 [assembly: InternalsVisibleTo("ZWaveControllerUI")]
 [assembly: InternalsVisibleTo("ZWaveControllerTests")]
@@ -110,9 +107,8 @@ namespace ZWaveController.Models
             ApplicationModel = applicationModel;
             WakeUpNodesService = new WakeUpNodesService(SendWakeUpNoMore, SendWakeupSetInterval, ApplicationModel.Dispatcher, ApplicationModel.CommandQueueCollection,
                 ApplicationModel.CreateSelectableItem, LogWarning, LogOk);
-#if !NETCOREAPP
-            SerialPortMonitor = new SerialPortMonitor(this);
-#endif
+            if (OperatingSystem.IsWindows())
+                SerialPortMonitor = new SerialPortMonitor(this);
             PollingService = new PollingService(this);
             ERTTService = new ERTTService(this);
             NodeInformationService = new NodeInformationService(ApplicationModel);
@@ -3529,14 +3525,12 @@ namespace ZWaveController.Models
 
         public void SetNewImageCompletedCallback(bool isUpdated)
         {
-#if NETCOREAPP
-            if (isUpdated && !System.Runtime.InteropServices.RuntimeInformation.IsOSPlatform(System.Runtime.InteropServices.OSPlatform.Windows))
+            if (isUpdated && OperatingSystem.IsWindows())
             {
                 ApplicationModel.NotifyControllerChanged(NotifyProperty.RedirectToHome, "Redirecting to Home Page...");
                 ControllerSessionsContainer.Remove(DataSource.SourceId);
                 return;
             }
-#endif
             ApplicationModel.SetBusy(true);
             ApplicationModel.SetBusyMessage("SoftReset...");
             ApplicationModel.IsErrorMessagePopupDisabled = true;

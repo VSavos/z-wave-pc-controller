@@ -121,7 +121,7 @@ namespace ZWaveControllerUI
             {
                 OpenFileDialogViewModel vm = (OpenFileDialogViewModel)dialogViewModel;
                 vm.IsOk = false;
-                OpenFileDialog ofd = new OpenFileDialog();
+                var ofd = new OpenFileDialog();
                 ofd.InitialDirectory = vm.FileName;
                 ofd.Filter = vm.Filter;
                 ofd.FileName = vm.FileName;
@@ -136,7 +136,7 @@ namespace ZWaveControllerUI
             {
                 SaveFileDialogViewModel vm = (SaveFileDialogViewModel)dialogViewModel;
                 vm.IsOk = false;
-                SaveFileDialog sfd = new SaveFileDialog();
+                var sfd = new SaveFileDialog();
                 sfd.InitialDirectory = vm.FileName;
                 sfd.Filter = vm.Filter;
                 sfd.FileName = vm.FileName;
@@ -152,7 +152,7 @@ namespace ZWaveControllerUI
             {
                 FolderBrowserDialogViewModel vm = (FolderBrowserDialogViewModel)dialogViewModel;
                 vm.IsOk = false;
-                System.Windows.Forms.FolderBrowserDialog fbd = new System.Windows.Forms.FolderBrowserDialog();
+                var fbd = new System.Windows.Forms.FolderBrowserDialog();
                 fbd.Description = "Select folder";
                 fbd.SelectedPath = vm.FolderPath;
                 System.Windows.Forms.DialogResult res = fbd.ShowDialog();
