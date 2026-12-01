@@ -63,18 +63,15 @@ jobs:
           echo "describe=$(git -C ${{ github.event.repository.name }} describe --tags --always)" >> $GITHUB_OUTPUT
         shell: bash
 
-      - name: Add MSBuild.exe to Path
-        uses: microsoft/setup-msbuild@v3
-
       - name: Restore NuGet Packages for Z-Wave Tools Core Solution
         run: >
-          MSBuild.exe ${{env.Solution_Path}} -restore -verbosity:minimal
+          dotnet msbuild ${{env.Solution_Path}} -restore -verbosity:minimal
 
       - name: Build Z-Wave PC Controller Solution in Release
         env:
           Configuration: Release
         run: >
-          MSBuild.exe ${{env.Solution_Path}}
+          dotnet msbuild ${{env.Solution_Path}}
           -property:Platform="${{env.TargetPlatform}}"
           -property:Configuration=${{env.Configuration}}
           -verbosity:minimal
@@ -83,7 +80,7 @@ jobs:
         env:
           Configuration: Debug
         run: >
-          MSBuild.exe ${{env.Solution_Path}}
+          dotnet msbuild ${{env.Solution_Path}}
           -property:Platform="${{env.TargetPlatform}}"
           -property:Configuration=${{env.Configuration}}
           -verbosity:minimal
@@ -93,7 +90,7 @@ jobs:
         env:
           Configuration: Release
         run: >
-          MSBuild.exe ${{env.Solution_Path}}
+          dotnet msbuild ${{env.Solution_Path}}
           -p:Platform="${{env.TargetPlatform}}"
           -p:Configuration=${{env.Configuration}}
           -p:OutputPath=${{env.Artifact_Path}}

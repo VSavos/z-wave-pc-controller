@@ -18,45 +18,19 @@ Watch it in action with this
 
 ## Usage
 
-The tool is mainly supporting Windows OS, but can also be used on other win32 runtimes.
-
-### GNU/Linux support
-
-`ZWaveControllerUI.exe` application can be also executed on a
-GNU/Linux system thanks to
-[Wine project](https://www.winehq.org/)
-and
-[Mono opensource .NET framework](https://www.mono-project.com/)
-along
-[Wine mono](https://github.com/wine-mono/wine-mono)
-.
-
-Here is the Debian 13 procedure, feel free to adapt for your favorite distro or Unix instance.
-
-```sh
-sudo apt-get install wine libwine mono-complete
-sudo dpkg --add-architecture i386
-sudo apt-get update
-sudo apt-get install wine32:i386
-# TODO: https://bugs.debian.org/912058
-wget -c https://github.com/wine-mono/wine-mono/releases/download/wine-mono-11.0.0/wine-mono-11.0.0-x86.msi
-msiexec /i wine-mono-11.0.0-x86.msi
-wine ZWaveControllerUI.exe # Rebuild or downloaded from latest package
-```
-
-Note that with this recipe, only IP connections work; a possible workaround is to expose the device as IP using `socat`, for example.
-
+The .NET 10 WPF application runs on Windows.
 
 ## Build prerequisites
 
-- [.NET Framework 4.8](https://dotnet.microsoft.com/en-us/download/visual-studio-sdks?cid=getdotnetsdk)
+- [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)
+- [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) (for running the application)
 - [z-wave-pc-controller](https://github.com/Z-Wave-Alliance/z-wave-pc-controller) with its submodules:
   - [z-wave-tools-core](https://github.com/Z-Wave-Alliance/z-wave-tools-core):
     - [z-wave-blobs](https://github.com/Z-Wave-Alliance/z-wave-blobs)
 
 Submodules are using relative paths to ensure accessibility to GitHub actions. It means, when forked, the submodules need to be forked as well.
 
-The PC tools can be built on command line using [Build Tools for Visual Studio 2022](https://visualstudio.microsoft.com/downloads/).
+The PC tools can be built on the command line using [Build Tools for Visual Studio](https://visualstudio.microsoft.com/downloads/).
 
 ## Build
 
