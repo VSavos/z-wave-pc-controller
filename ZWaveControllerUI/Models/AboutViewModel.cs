@@ -22,7 +22,7 @@ namespace ZWaveControllerUI.Models
         {
             Title = "About";
             DialogSettings.IsTopmost = true;
-            Assembly asm = Assembly.GetEntryAssembly();
+            Assembly asm = typeof(AboutViewModel).Assembly;
             if (asm != null)
             {
                 AppProduct = ((AssemblyProductAttribute)asm.GetCustomAttributes(typeof(AssemblyProductAttribute), true)[0]).Product;
@@ -44,7 +44,7 @@ namespace ZWaveControllerUI.Models
         public static string GetCurrentAssemblyShortVersion()
         {
             string ret = string.Empty;
-            Assembly asm = Assembly.GetEntryAssembly();
+            Assembly asm = typeof(AboutViewModel).Assembly;
             if (asm != null)
             {
                 Version version = asm.GetName().Version;
